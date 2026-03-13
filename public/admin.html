@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaRides | Secure Admin Portal</title>
+    <!-- Modern Sans-serif Font: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css"> <!-- Base styles (resets, fonts, modern look) -->
+    <link rel="stylesheet" href="admin.css"> <!-- Admin specific overrides -->
+</head>
+<body class="admin-body">
+
+    <!-- Pre-login Overlay -->
+    <div id="adminLoginOverlay" class="admin-login-overlay">
+        <div class="glass-panel admin-login-box">
+            <div class="logo text-center">NOVA<span class="logo-accent">RIDES</span> <span class="admin-badge">ADMIN</span></div>
+            <h2 class="sub-title login-subtitle text-center">Secure Authentication</h2>
+            
+            <form id="adminLoginForm" class="form">
+                <div class="input-group">
+                    <label>Admin Username</label>
+                    <input type="text" id="adminUsername" placeholder="Enter username" required>
+                </div>
+                <div class="input-group">
+                    <label>Admin Password</label>
+                    <input type="password" id="adminPassword" placeholder="••••••••" required>
+                </div>
+                <div id="loginError" class="error-msg hidden">Invalid credentials. Access denied.</div>
+                <button type="submit" class="submit-btn gradient-btn">Initialize Session ⚡</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Dashboard (Hidden until logged in) -->
+    <div id="adminDashboard" class="admin-dashboard-container hidden">
+        <header class="navbar admin-navbar glass-panel">
+            <div class="logo-area">
+                <div class="logo">NOVA<span class="logo-accent">RIDES</span> <span class="admin-badge">PORTAL</span></div>
+            </div>
+            <div class="nav-actions">
+                <span id="adminGreeting" class="admin-greeting">Welcome, Admin</span>
+                <button class="glow-effect" onclick="adminLogout()">Terminate Session</button>
+                <a href="index.html" class="nav-item">Return to Main Site</a>
+            </div>
+        </header>
+
+        <main class="admin-container">
+            <div class="admin-header">
+                <div>
+                    <h1 class="main-title">Fleet Command</h1>
+                    <p class="sub-title">Manage vehicles and pricing.</p>
+                </div>
+                <button class="gradient-btn" onclick="openAdminModal()">+ Add New Vehicle</button>
+            </div>
+
+            <div class="table-responsive glass-panel">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Vehicle Name</th>
+                            <th>Specifications</th>
+                            <th>Rate (₹/day)</th>
+                            <th>Metrics</th>
+                            <th>Rating</th>
+                            <th>Command Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminCarTableBody">
+                        <!-- Cars will be loaded here dynamically -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add/Edit Car Modal -->
+    <div class="modal" id="adminModal">
+        <div class="modal-content admin-modal-content glass-panel">
+            <span class="close" onclick="closeAdminModal()">&times;</span>
+            <h2 class="modal-title" id="adminModalTitle">Register New Vehicle</h2>
+            
+            <form id="adminCarForm" class="form">
+                <input type="hidden" id="carId">
+                
+                <div class="input-group">
+                    <label>Vehicle Title</label>
+                    <input type="text" id="carName" required placeholder="e.g. Porsche 911">
+                </div>
+                
+                <div class="input-group">
+                    <label>Technical Specifications</label>
+                    <input type="text" id="carSpecs" required placeholder="e.g. Automatic • Petrol • 2 Seats">
+                </div>
+                
+                <div class="input-group row-group">
+                    <div class="half-width">
+                        <label>Rate (₹/day)</label>
+                        <input type="number" id="carPrice" required>
+                    </div>
+                    <div class="half-width">
+                        <label>Image Asset Name</label>
+                        <input type="text" id="carImage" placeholder="e.g. porsche.jpg">
+                    </div>
+                </div>
+                
+                <button type="submit" class="submit-btn gradient-btn">Deploy to Fleet</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

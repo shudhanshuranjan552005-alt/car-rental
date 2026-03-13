@@ -1,0 +1,74 @@
+[
+  {
+    "id": "1",
+    "name": "Honda City",
+    "specs": "Manual • Petrol • 5 Seats",
+    "price": 2000,
+    "rating": "⭐ 4.8",
+    "trips": "120+ trips",
+    "image": "honda-city.webp"
+  },
+  {
+    "id": "2",
+    "name": "Hyundai Creta",
+    "specs": "Automatic • Diesel • 5 Seats",
+    "price": 3000,
+    "rating": "⭐ 4.9",
+    "trips": "200+ trips",
+    "image": "Hyundai Creta.jpg"
+  },
+  {
+    "id": "3",
+    "name": "BMW X5",
+    "specs": "Automatic • Petrol • 5 Seats",
+    "price": 15000,
+    "rating": "⭐ 5.0",
+    "trips": "45+ trips",
+    "image": "BMW X5.jpg"
+  },
+  {
+    "id": "4",
+    "name": "Mahindra Scorpio",
+    "specs": "Manual • Diesel • 7 Seats",
+    "price": 5000,
+    "rating": "⭐ 4.6",
+    "trips": "310+ trips",
+    "image": "Mahindra Scorpio.jpg"
+  },
+  {
+    "id": "1773245422093",
+    "name": "Tata Safari",
+    "specs": "Manual | Diesel | 7 Seats",
+    "price": 6000,
+    "rating": "New",
+    "trips": "0 trips",
+    "image": "hero-car.jpg"
+  },
+  {
+    "id": "1773245506175",
+    "name": "Tata Safari",
+    "specs": "Manual | Diesel | 7 Seats",
+    "price": 6000,
+    "rating": "New",
+    "trips": "0 trips",
+    "image": "hero-car.jpg"
+  },
+  {
+    "id": "1773247365655",
+    "name": "Audi R8",
+    "specs": "Automatic - Petrol - 2 Seats",
+    "price": 12000,
+    "rating": "New",
+    "trips": "0 trips",
+    "image": "hero-car.jpg"
+  },
+  {
+    "id": "1773377472083",
+    "name": "fbdfb",
+    "specs": "xdvdfb",
+    "price": 4000,
+    "rating": "New",
+    "trips": "0 trips",
+    "image": "cfbdfb"
+  }
+]

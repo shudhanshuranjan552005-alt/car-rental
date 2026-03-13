@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaRides | Premium Self-Drive Cars</title>
+    <!-- Modern Sans-serif Font: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header class="navbar">
+        <div class="logo-area">
+            <div class="logo">NOVA<span class="logo-accent">RIDES</span></div>
+        </div>
+        <nav class="nav-links">
+            <a href="#" class="nav-item">Fleet</a>
+            <a href="#" class="nav-item">Host</a>
+            <a href="#" class="nav-item">Offers</a>
+            <a href="admin.html" class="nav-item admin-link">Admin Portal</a>
+        </nav>
+        <div class="nav-actions">
+            <button class="login-btn glow-effect" onclick="openModal()">Login / Signup</button>
+        </div>
+    </header>
+
+    <!-- Auth Modal -->
+    <div class="modal" id="authModal">
+        <div class="modal-content glass-panel">
+            <span class="close" onclick="closeModal()">&times;</span>
+
+            <h2 class="modal-title" id="authTitle">Enter the Future</h2>
+            <div class="tabs">
+                <button class="tab active" onclick="showLogin()">Login</button>
+                <button class="tab" onclick="showSignup()">Signup</button>
+            </div>
+
+            <form id="loginForm" class="form">
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email" placeholder="john@example.com" required>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="submit-btn gradient-btn">Authenticate</button>
+                <p class="switch">New to NovaRides? <span onclick="showSignup()">Create an account</span></p>
+            </form>
+
+            <form id="signupForm" class="form hidden">
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="John Doe" required>
+                </div>
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email" placeholder="john@example.com" required>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" placeholder="Create a strong password" required>
+                </div>
+                <button type="submit" class="submit-btn gradient-btn">Join NovaRides</button>
+                <p class="switch">Already joined? <span onclick="showLogin()">Login</span></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg-overlay"></div>
+        <div class="hero-content">
+            <h1 class="gradient-text">Drive the Extraordinary.</h1>
+            <p>Experience the thrill of the open road with our premium fleet. Redefining self-drive rentals with zero deposits and unlimited horizons.</p>
+        </div>
+
+        <!-- Glassmorphic Booking Widget -->
+        <div class="booking-widget-container">
+            <div class="booking-widget glass-panel">
+                <div class="widget-row tabs-row">
+                    <button class="widget-tab active">Self Drive</button>
+                    <button class="widget-tab">Chauffeur</button>
+                </div>
+                <div class="widget-row inputs-row">
+                    <div class="input-box location-box">
+                        <div class="icon-indicator">📍</div>
+                        <div class="input-content">
+                            <label>Departure</label>
+                            <input type="text" placeholder="City, Airport, or Address">
+                        </div>
+                    </div>
+                    <div class="divider"></div>
+                    <div class="input-box date-box">
+                        <div class="input-content">
+                            <label>Pick-up</label>
+                            <input type="datetime-local">
+                        </div>
+                    </div>
+                    <div class="arrow-icon">→</div>
+                    <div class="input-box date-box">
+                        <div class="input-content">
+                            <label>Drop-off</label>
+                            <input type="datetime-local">
+                        </div>
+                    </div>
+                    <button class="find-cars-btn gradient-btn">Explore Fleet</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Value Proposition / Features -->
+    <section class="value-props">
+        <div class="section-headers">
+            <h2 class="sub-title">The Nova Advantage</h2>
+            <h3 class="main-title">Elevate your journey</h3>
+        </div>
+        <div class="props-grid">
+            <div class="prop-card glass-card">
+                <div class="icon-circle gradient-bg">♾️</div>
+                <h3>Limitless Miles</h3>
+                <p>Go as far as the road takes you. We don't track your distance, only your satisfaction.</p>
+            </div>
+            <div class="prop-card glass-card">
+                <div class="icon-circle gradient-bg">🔓</div>
+                <h3>Zero Friction</h3>
+                <p>No massive security deposits or credit card blocking. Just book and drive.</p>
+            </div>
+            <div class="prop-card glass-card">
+                <div class="icon-circle gradient-bg">🛡️</div>
+                <h3>24/7 Concierge</h3>
+                <p>Premium roadside assistance, regardless of the time or your location.</p>
+            </div>
+            <div class="prop-card glass-card">
+                <div class="icon-circle gradient-bg">✨</div>
+                <h3>Immaculate Fleet</h3>
+                <p>Every vehicle is detailed and sanitized prior to handover.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Car Listings -->
+    <section class="cars-section" id="fleet">
+        <div class="section-headers align-left">
+            <h2 class="sub-title">Our Collection</h2>
+            <h3 class="main-title">Select your machine</h3>
+        </div>
+
+        <div class="car-grid" id="carGrid">
+            <!-- Cars will be dynamically injected here via script.js -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">NOVA<span class="logo-accent">RIDES</span></div>
+            <p class="footer-tagline">The future of mobility is entirely in your hands.</p>
+            <div class="footer-links">
+                <a href="#">The Fleet</a>
+                <a href="#">Host Program</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Privacy Policy</a>
+            </div>
+            <div class="footer-socials">
+                <!-- Placeholder social icons -->
+                <span class="social-icon">X</span>
+                <span class="social-icon">In</span>
+                <span class="social-icon">Ig</span>
+            </div>
+            <p class="copyright">© 2026 NovaRides Inc. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div class="modal" id="bookingModal">
+        <div class="modal-content booking-content glass-panel">
+            <span class="close" onclick="closeBooking()">&times;</span>
+
+            <h2 class="modal-title">Complete Reservation</h2>
+            <div class="booking-car-info gradient-bg">
+                <h3 id="carNameDisplay">Vehicle</h3>
+                <p>Your premium experience awaits.</p>
+            </div>
+
+            <form class="form" onsubmit="event.preventDefault(); alert('Reservation Confirmed! Welcome to NovaRides.'); closeBooking();">
+                <input type="hidden" id="carName">
+                <div class="input-group">
+                    <label>Delivery Location</label>
+                    <input type="text" placeholder="Enter complete address" required>
+                </div>
+                <div class="input-group row-group">
+                    <div class="half-width">
+                        <label>Pickup Date</label>
+                        <input type="date" required>
+                    </div>
+                    <div class="half-width">
+                        <label>Return Date</label>
+                        <input type="date" required>
+                    </div>
+                </div>
+                <button type="submit" class="submit-btn gradient-btn confirm-btn">Secure Booking</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
